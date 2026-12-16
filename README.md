@@ -6,9 +6,9 @@
 
 A macOS menu bar app that reverses the mouse wheel and leaves the trackpad alone.
 
-<a href="promo/turvy-promo.mp4"><img src="docs/images/promo-cover.jpg" width="720" alt="Promo video (click to play)"></a>
-
 </div>
+
+https://github.com/user-attachments/assets/e3de3dca-9698-4a30-bfea-500176554d3b
 
 ## What it is for
 
