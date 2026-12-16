@@ -71,7 +71,7 @@ struct MenuView: View {
     private var status: String {
         if !model.isTrusted { return "Needs Accessibility access" }
         if !model.isEnabled { return "Paused" }
-        return model.reversesWheel ? "Reversing the mouse wheel" : "Wheel already matches the system"
+        return model.reversesWheel ? "Reversing the mouse wheel" : "Wheel matches the system"
     }
 
     private var settings: some View {
