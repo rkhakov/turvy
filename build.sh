@@ -6,7 +6,11 @@
 set -eu
 cd "$(dirname "$0")"
 
-swift build -c release
+# SwiftPM's default build system (Xcode 27.3) links through `swiftc --sysroot`, from which clang does not
+# read the SDK version: the binary records SDK 15.0, and AppKit then draws pre-macOS 26 controls.
+# -isysroot lets clang record the real SDK version.
+swift build -c release \
+  -Xswiftc -Xclang-linker -Xswiftc -isysroot -Xswiftc -Xclang-linker -Xswiftc "$(xcrun --show-sdk-path)"
 app=build/Turvy.app
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
