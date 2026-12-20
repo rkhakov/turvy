@@ -1,0 +1,47 @@
+name: Bug report
+description: The wheel or the trackpad scrolls the wrong way, or something else is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.2"
+    validations:
+      required: true
+  - type: input
+    id: turvy
+    attributes:
+      label: Turvy version
+      description: Shown at the bottom of the popover, or the commit you built from.
+    validations:
+      required: true
+  - type: input
+    id: mouse
+    attributes:
+      label: Mouse and driver
+      description: Model, how it connects, and any driver such as Logitech Options+ (with smooth scrolling on or off).
+      placeholder: "Logitech MX Master 3S, Bluetooth, Options+ with smooth scrolling off"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Natural scrolling in System Settings
+      options: ["On", "Off"]
+    validations:
+      required: true
+  - type: dropdown
+    id: wheel
+    attributes:
+      label: Mouse wheel in Turvy
+      options: [Natural, Classic]
+    validations:
+      required: true
