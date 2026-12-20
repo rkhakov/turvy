@@ -5,7 +5,7 @@
 // icon.png) and promo/build/music.wav from promo/music.swift, used as is.
 //
 //   swiftc -O promo/promo.swift -o promo/build/Promo
-//   promo/build/Promo                  # promo/turvy-promo.mp4 (~6 Mbit/s)
+//   promo/build/Promo                  # promo/build/turvy-promo.mp4 (~6 Mbit/s)
 //   promo/build/Promo --github         # promo/build/turvy-promo-github.mp4 (< 10 MB)
 //   promo/build/Promo --grab <mp4> <t1,t2,...> <outdir>   # full-size PNGs at those times
 //   promo/build/Promo --info <mp4>     # duration, frames, size, codecs, bitrates
@@ -1125,7 +1125,7 @@ case "--github":
     try renderVideo(to: url, videoBitrate: 2_300_000, audioBitrate: 128_000)
     info(url)
 case nil:
-    let url = promoDir.appendingPathComponent("turvy-promo.mp4")
+    let url = buildDir.appendingPathComponent("turvy-promo.mp4")
     try renderVideo(to: url, videoBitrate: 6_000_000, audioBitrate: 192_000)
     info(url)
 default:
