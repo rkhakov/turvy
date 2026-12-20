@@ -23,6 +23,16 @@ CI runs both on every pull request. It cannot move a real mouse, so check a chan
 
 Ad-hoc builds from `build.sh` keep their Accessibility access across rebuilds, because the signature's requirement names only the bundle identifier.
 
+## Releasing
+
+Set `CFBundleShortVersionString` in `Resources/Info.plist`, merge, then push a matching tag:
+
+```bash
+git tag v0.2 && git push origin v0.2
+```
+
+The Release workflow runs the tests, builds a universal app signed ad hoc, and publishes `Turvy-v0.2.dmg` on the Releases page. It fails if the tag and the plist version differ.
+
 ## Scope
 
 Turvy sets the wheel's direction apart from the trackpad's. Speed, acceleration and mouse buttons are out of scope.

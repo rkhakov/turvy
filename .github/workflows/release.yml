@@ -1,0 +1,35 @@
+name: Release
+
+# Push a tag such as v0.2 to publish build/Turvy.app as a disk image on the Releases page.
+# The tag must match CFBundleShortVersionString in Resources/Info.plist.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag matches the app version
+        run: |
+          plist=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Resources/Info.plist)
+          if [ "v$plist" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match CFBundleShortVersionString $plist"
+            exit 1
+          fi
+      - run: ./test.sh
+      - run: ./build.sh
+      - name: Make the disk image
+        run: |
+          mkdir dmg
+          cp -R build/Turvy.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Turvy -srcfolder dmg -format UDZO "Turvy-$GITHUB_REF_NAME.dmg"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "Turvy-$GITHUB_REF_NAME.dmg" --generate-notes

@@ -37,6 +37,16 @@ macOS has one Natural scrolling setting. System Settings shows it under both Mou
 
 **One wheel reverser at a time.** Don't run Turvy together with another app that reverses the wheel: the second app flips the already flipped event back.
 
+## Install
+
+Download `Turvy-v….dmg` from [Releases](https://github.com/rkhakov/turvy/releases/latest), open it and drag Turvy to Applications. It runs on macOS 15 or later, on Apple silicon and Intel.
+
+The app is not notarized, so macOS blocks the first launch with a message that it could not verify Turvy. Open System Settings → Privacy & Security, scroll down and click Open Anyway next to the Turvy message. Or remove the quarantine flag in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Turvy.app
+```
+
 ## Permission
 
 Changing scroll events needs Accessibility access. On first launch Turvy opens a window with an Allow Access… button, then notices the grant by itself (it checks once a second until access is there) and closes the window.
